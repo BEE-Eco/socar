@@ -5,12 +5,12 @@ var sty=document.createElement('style');sty.textContent='#bee3d{position:absolut
 svg.parentNode.insertBefore(stage,svg);
 function go(){
 var renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){stage.remove();return;}
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){stage.remove();svg.style.opacity='1';return;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.2;
-stage.appendChild(renderer.domElement);
+renderer.domElement.style.cssText='opacity:0;transition:opacity .9s ease';stage.appendChild(renderer.domElement);
 var scene=new THREE.Scene();
 var camera=new THREE.PerspectiveCamera(30,16/9,.1,200);
 camera.position.set(0,1.2,19);camera.lookAt(0,.3,0);
@@ -182,7 +182,7 @@ function frame(){
     o.gh.rotation.x=-.18*(b-a);o.gh.rotation.y=.1*(b-a);
   });
   renderer.render(scene,camera);
-  if(!shown){shown=true;svg.style.display='none';}
+  if(!shown){shown=true;svg.style.display='none';renderer.domElement.style.opacity='1';}
   requestAnimationFrame(frame);
 }
 frame();
