@@ -1,7 +1,7 @@
 (function(){
-var svg=document.querySelector('.hero svg.ha');if(!svg)return;
-var stage=document.createElement('div');stage.className='ha';stage.id='bee3d';stage.setAttribute('aria-hidden','true');
-var sty=document.createElement('style');sty.textContent='#bee3d{width:400px!important;height:240px!important;pointer-events:none}#bee3d canvas{display:block;width:100%;height:100%}@media(max-width:700px){#bee3d{width:260px!important;height:156px!important}}';document.head.appendChild(sty);
+var svg=document.querySelector('.hero svg.ha');if(!svg||window.innerWidth<=720)return;
+var stage=document.createElement('div');stage.id='bee3d';stage.setAttribute('aria-hidden','true');
+var sty=document.createElement('style');sty.textContent='#bee3d{position:absolute!important;right:0;top:0;z-index:0;display:block!important;width:400px!important;height:240px!important;pointer-events:none;overflow:hidden}#bee3d canvas{display:block!important;width:100%!important;height:100%!important;position:static!important}@media(max-width:900px){#bee3d{opacity:.45}}@media(max-width:720px){#bee3d{display:none!important}}';document.head.appendChild(sty);
 svg.parentNode.insertBefore(stage,svg);
 function go(){
 var renderer;
